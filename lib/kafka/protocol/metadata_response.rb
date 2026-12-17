@@ -8,7 +8,8 @@ module Kafka
     # The response contains information on the brokers, topics, and partitions in
     # the cluster.
     #
-    # * For each broker a node id, host, and port is provided.
+    # * For each broker a node id, host, port, and rack is provided. The rack
+    #   is nullable.
     # * For each topic partition the node id of the broker acting as partition leader,
     #   as well as a list of node ids for the set of replicas, are given. The `isr` list is
     #   the subset of replicas that are "in sync", i.e. have fully caught up with the
@@ -17,10 +18,11 @@ module Kafka
     # ## API Specification
     #
     #     MetadataResponse => [Broker][TopicMetadata]
-    #       Broker => NodeId Host Port  (any number of brokers may be returned)
+    #       Broker => NodeId Host Port Rack  (any number of brokers may be returned)
     #         NodeId => int32
     #         Host => string
     #         Port => int32
+    #         Rack => nullable string
     #
     #       TopicMetadata => TopicErrorCode TopicName [PartitionMetadata]
     #         TopicErrorCode => int16
@@ -145,12 +147,13 @@ module Kafka
           node_id = decoder.int32
           host = decoder.string
           port = decoder.int32
-          _rack = decoder.string
+          rack = decoder.string
 
           BrokerInfo.new(
             node_id: node_id,
             host: host,
-            port: port
+            port: port,
+            rack: rack
           )
         end
 

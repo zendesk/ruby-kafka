@@ -4,6 +4,7 @@ Changes and additions to the library will be listed here.
 
 ## Unreleased
 
+- Retain the broker rack from metadata responses; it is available as `Kafka::BrokerInfo#rack` (nil when the broker reports no rack).
 - Removes trailing dots from broker hostnames for [rfc6066](https://datatracker.ietf.org/doc/html/rfc6066#section-3:~:text=without%20a%20trailing%20dot) compatibility.
 - Drop support for Ruby below 3.3
 - Retry producer ID initialization when Kafka reports `CoordinatorLoadInProgress`.
